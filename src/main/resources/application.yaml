@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: api-todolist-login
+  datasource:
+    url: jdbc:postgresql://localhost:5434/bd-todo
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8082
+
+jwt:
+  secret: ${SECRET}
+  expiration: ${EXPIRATION}
