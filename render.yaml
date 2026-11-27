@@ -1,10 +1,10 @@
 services:
   - type: web
     name: api-todolist-login
-    runtime: docker
+    runtime: image
     plan: free
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
+    image:
+      url: docker.io/kaiquericci/api-todolist-login:latest
     healthCheckPath: /v3/api-docs
     envVars:
       - key: DB_HOST
