@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: api-todolist-login
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /v3/api-docs
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: api-todolist-login-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: api-todolist-login-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: api-todolist-login-db
+          property: database
+      - key: DATABASE_USERNAME
+        fromDatabase:
+          name: api-todolist-login-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: api-todolist-login-db
+          property: password
+      - key: SECRET
+        generateValue: true
+      - key: EXPIRATION
+        value: "3600000"
+
+databases:
+  - name: api-todolist-login-db
+    databaseName: bd_todo
+    user: todolist
+    plan: free
+    region: ohio
