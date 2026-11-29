@@ -1,22 +1,30 @@
+
 package dev.kaiquericci.api_todolist_login.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
-@EnableWebMvc
 public class CorsConfiguration implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
 
-        //Permissão para o projeto Angular
         registry
-                .addMapping("/**") //permissão para todos os ENDPOINTS
-                .allowedOrigins("https://kaiquericci.github.io") //projeto Angular
-                .allowedMethods("POST", "PUT", "DELETE", "GET")
-                .allowedHeaders("*");
+                .addMapping("/**")
+                .allowedOrigins(
+                        "https://kaiquericci.github.io"
+                )
+                .allowedMethods(
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "DELETE",
+                        "OPTIONS"
+                )
+                .allowedHeaders("*")
+                .allowCredentials(true)
+                .maxAge(3600);
     }
 }
