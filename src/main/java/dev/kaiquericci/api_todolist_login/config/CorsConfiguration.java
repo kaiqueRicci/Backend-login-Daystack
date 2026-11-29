@@ -13,9 +13,7 @@ public class CorsConfiguration implements WebMvcConfigurer {
 
         registry
                 .addMapping("/**")
-                .allowedOrigins(
-                        "https://kaiquericci.github.io"
-                )
+                .allowedOrigins("https://kaiquericci.github.io")
                 .allowedMethods(
                         "GET",
                         "POST",
